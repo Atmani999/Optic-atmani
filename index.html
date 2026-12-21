@@ -5,7 +5,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#123047">
-<title>محل البصريات</title>
+<title>محل البصريات - OPTIC ATMANI</title>
 
 <style>
 *{box-sizing:border-box}
@@ -51,6 +51,23 @@ nav a{
  padding:18px
 }
 
+/* صورة الواجهة الرئيسية */
+.banner{
+ width:100%;
+ margin:0;
+ padding:0;
+ background:#25002d;
+ line-height:0;
+}
+
+.banner img{
+ display:block;
+ width:100%;
+ height:auto;
+ object-fit:contain;
+}
+
+/* رسالة الترحيب */
 .hero{
  background:#dcecf2;
  border-radius:15px;
@@ -162,21 +179,13 @@ nav a{
  margin:10px
 }
 
-.product .btn{
- width:90%
-}
+.product .btn{width:90%}
 
-.back-btn{
- background:#647985
-}
+.back-btn{background:#647985}
 
-.search-box{
- margin:15px 0
-}
+.search-box{margin:15px 0}
 
-.search-box input{
- margin:0
-}
+.search-box input{margin:0}
 
 input,select,textarea{
  width:100%;
@@ -214,6 +223,8 @@ footer p{margin:5px}
  nav a{margin:0 5px;font-size:13px}
  .container{padding:10px}
  .section{padding:15px}
+ .hero{padding:22px 14px}
+ .banner img{width:100%;height:auto}
 }
 </style>
 
@@ -247,6 +258,13 @@ OneSignalDeferred.push(async function(OneSignal) {
  <a href="#appointment">المواعيد</a>
  <a href="#contact">اتصل بنا</a>
 </nav>
+
+<!-- صورة المحل الرئيسية -->
+<div class="banner">
+ <img
+  src="file_00000000eea881f48d82f1e60a9c7b08.png"
+  alt="محل البصريات OPTIC ATMANI عند عثماني عبد الفتاح - أكليم">
+</div>
 
 <div class="container">
 
