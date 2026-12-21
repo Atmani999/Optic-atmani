@@ -9,6 +9,7 @@
 
 <style>
 *{box-sizing:border-box}
+
 body{
  margin:0;
  font-family:Tahoma,Arial,sans-serif;
@@ -16,28 +17,40 @@ body{
  color:#243746;
  line-height:1.8
 }
+
 header{
  background:#123047;
  color:white;
  text-align:center;
  padding:28px 15px
 }
+
 header h1{margin:0;font-size:29px}
 header p{margin:8px 0 0;color:#d9e7ee}
+
 nav{
  background:#fff;
  padding:12px;
  text-align:center;
  box-shadow:0 2px 8px #0001;
- position:sticky;top:0;z-index:10
+ position:sticky;
+ top:0;
+ z-index:10
 }
+
 nav a{
  color:#123047;
  text-decoration:none;
  margin:0 10px;
  font-weight:bold
 }
-.container{max-width:950px;margin:auto;padding:18px}
+
+.container{
+ max-width:950px;
+ margin:auto;
+ padding:18px
+}
+
 .hero{
  background:#dcecf2;
  border-radius:15px;
@@ -45,7 +58,9 @@ nav a{
  text-align:center;
  margin-top:15px
 }
+
 .hero h2{color:#123047}
+
 .btn{
  display:inline-block;
  background:#087c91;
@@ -58,7 +73,9 @@ nav a{
  font-size:16px;
  margin:5px
 }
+
 .btn:hover{background:#075e70}
+
 .section{
  background:white;
  padding:22px;
@@ -66,23 +83,101 @@ nav a{
  border-radius:13px;
  box-shadow:0 3px 12px #0000000c
 }
+
 .section h2{
  color:#087c91;
  border-bottom:1px solid #e5edf0;
  padding-bottom:10px
 }
+
 .cards{
  display:grid;
  grid-template-columns:repeat(auto-fit,minmax(190px,1fr));
  gap:14px
 }
+
 .card{
  background:#f4f8fa;
  padding:18px;
  border-radius:10px;
  text-align:center
 }
+
 .card h3{color:#123047}
+
+.category-card{
+ cursor:pointer;
+ border:2px solid transparent;
+ transition:.2s
+}
+
+.category-card:hover{
+ border-color:#087c91;
+ transform:translateY(-3px)
+}
+
+.category-icon{
+ font-size:42px;
+ display:block
+}
+
+.products-grid{
+ display:grid;
+ grid-template-columns:repeat(auto-fit,minmax(210px,1fr));
+ gap:16px
+}
+
+.product{
+ background:#fff;
+ border:1px solid #e5edf0;
+ border-radius:12px;
+ overflow:hidden;
+ text-align:center;
+ box-shadow:0 2px 8px #0000000a
+}
+
+.product img{
+ width:100%;
+ height:190px;
+ object-fit:cover;
+ background:#edf3f5
+}
+
+.product-info{padding:14px}
+
+.product h3{
+ margin:5px 0;
+ color:#123047
+}
+
+.product p{
+ margin:5px 0;
+ color:#637782
+}
+
+.price{
+ color:#087c91;
+ font-size:21px;
+ font-weight:bold;
+ margin:10px
+}
+
+.product .btn{
+ width:90%
+}
+
+.back-btn{
+ background:#647985
+}
+
+.search-box{
+ margin:15px 0
+}
+
+.search-box input{
+ margin:0
+}
+
 input,select,textarea{
  width:100%;
  padding:12px;
@@ -92,13 +187,16 @@ input,select,textarea{
  font-family:inherit;
  font-size:15px
 }
+
 label{font-weight:bold}
+
 .notice{
  background:#e8f5f7;
  padding:15px;
  border-radius:10px;
  margin:12px 0
 }
+
 footer{
  background:#123047;
  color:white;
@@ -106,20 +204,31 @@ footer{
  padding:22px;
  margin-top:30px
 }
+
 footer p{margin:5px}
+
+.hidden{display:none}
+
+@media(max-width:500px){
+ header h1{font-size:24px}
+ nav a{margin:0 5px;font-size:13px}
+ .container{padding:10px}
+ .section{padding:15px}
+}
 </style>
 
 <!-- OneSignal -->
 <script src="https://cdn.onesignal.com/sdks/web/v16/OneSignalSDK.page.js" defer></script>
+
 <script>
 window.OneSignalDeferred = window.OneSignalDeferred || [];
 
 OneSignalDeferred.push(async function(OneSignal) {
-  await OneSignal.init({
-    appId: "c148fcd4-91c9-4584-a71e-e28ce703713a"
-  });
+ await OneSignal.init({
+  appId: "c148fcd4-91c9-4584-a71e-e28ce703713a"
+ });
 
-  window.onesignalReady = true;
+ window.onesignalReady = true;
 });
 </script>
 
@@ -134,7 +243,7 @@ OneSignalDeferred.push(async function(OneSignal) {
 
 <nav>
  <a href="#home">الرئيسية</a>
- <a href="#services">خدماتنا</a>
+ <a href="#services">منتجاتنا</a>
  <a href="#appointment">المواعيد</a>
  <a href="#contact">اتصل بنا</a>
 </nav>
@@ -147,41 +256,84 @@ OneSignalDeferred.push(async function(OneSignal) {
  نقدم لكم خدمات البصريات والعناية بالنظارات،
  مع الحرص على الجودة وحسن الاستقبال.
  </p>
+ <a href="#services" class="btn">تصفح المنتجات</a>
  <a href="#appointment" class="btn">احجز موعدك</a>
 </section>
 
+<!-- الأقسام -->
+
 <section class="section" id="services">
- <h2>خدماتنا</h2>
- <div class="cards">
 
-  <div class="card">
-   <h3>النظارات الطبية</h3>
-   <p>نظارات طبية بمختلف التصاميم.</p>
-  </div>
+<h2>منتجاتنا وخدماتنا</h2>
 
-  <div class="card">
-   <h3>النظارات الشمسية</h3>
-   <p>تشكيلة من النظارات الشمسية.</p>
-  </div>
+<p>اختر القسم الذي تريد تصفحه:</p>
 
-  <div class="card">
-   <h3>العدسات</h3>
-   <p>عدسات بصرية بمواصفات مختلفة.</p>
-  </div>
+<div class="cards">
 
-  <div class="card">
-   <h3>إصلاح النظارات</h3>
-   <p>خدمات إصلاح وتركيب النظارات.</p>
-  </div>
-
+ <div class="card category-card"
+ onclick="showCategory('medical')">
+  <span class="category-icon">👓</span>
+  <h3>النظارات الطبية</h3>
+  <p>نظارات طبية بمختلف التصاميم.</p>
+  <button class="btn">تصفح المنتجات</button>
  </div>
+
+ <div class="card category-card"
+ onclick="showCategory('sun')">
+  <span class="category-icon">🕶️</span>
+  <h3>النظارات الشمسية</h3>
+  <p>تشكيلة من النظارات الشمسية.</p>
+  <button class="btn">تصفح المنتجات</button>
+ </div>
+
+ <div class="card category-card"
+ onclick="showCategory('lenses')">
+  <span class="category-icon">🔍</span>
+  <h3>العدسات</h3>
+  <p>عدسات بصرية بمواصفات مختلفة.</p>
+  <button class="btn">تصفح المنتجات</button>
+ </div>
+
+ <div class="card category-card"
+ onclick="showCategory('repair')">
+  <span class="category-icon">🔧</span>
+  <h3>إصلاح النظارات</h3>
+  <p>خدمات إصلاح وتركيب النظارات.</p>
+  <button class="btn">تفاصيل الخدمة</button>
+ </div>
+
+</div>
 </section>
+
+<!-- عرض المنتجات -->
+
+<section class="section hidden" id="productsSection">
+
+ <h2 id="categoryTitle">المنتجات</h2>
+
+ <button class="btn back-btn" onclick="backToCategories()">
+  العودة إلى الأقسام
+ </button>
+
+ <div class="search-box">
+  <input
+   type="search"
+   id="productSearch"
+   placeholder="ابحث عن منتج..."
+   oninput="renderProducts()">
+ </div>
+
+ <div class="products-grid" id="productsGrid"></div>
+
+</section>
+
+<!-- الإشعارات -->
 
 <section class="section">
  <h2>الإشعارات والعروض</h2>
+
  <div class="notice">
-  اشترك في إشعارات المحل لتصلك آخر العروض والتخفيضات
-  والإعلانات الجديدة.
+ اشترك في إشعارات المحل لتصلك آخر العروض والتخفيضات والإعلانات الجديدة.
  </div>
 
  <button class="btn" onclick="subscribeNotifications()">
@@ -191,17 +343,23 @@ OneSignalDeferred.push(async function(OneSignal) {
  <p id="notificationStatus"></p>
 </section>
 
+<!-- المواعيد -->
+
 <section class="section" id="appointment">
+
  <h2>طلب موعد</h2>
+
  <p>املأ المعلومات التالية لإرسال طلب موعد إلى المحل.</p>
 
  <form onsubmit="sendAppointment(event)">
 
   <label>الاسم الكامل</label>
-  <input type="text" id="customerName" required placeholder="اسمك الكامل">
+  <input type="text" id="customerName"
+  required placeholder="اسمك الكامل">
 
   <label>رقم الهاتف</label>
-  <input type="tel" id="customerPhone" required placeholder="رقم هاتفك">
+  <input type="tel" id="customerPhone"
+  required placeholder="رقم هاتفك">
 
   <label>نوع الخدمة</label>
   <select id="service">
@@ -216,29 +374,45 @@ OneSignalDeferred.push(async function(OneSignal) {
   <input type="date" id="appointmentDate" required>
 
   <label>ملاحظات إضافية</label>
-  <textarea id="notes" rows="3" placeholder="اكتب ملاحظاتك هنا"></textarea>
+  <textarea id="notes" rows="3"
+  placeholder="اكتب ملاحظاتك هنا"></textarea>
 
-  <button class="btn" type="submit">إرسال طلب الموعد</button>
+  <button class="btn" type="submit">
+   إرسال طلب الموعد
+  </button>
 
  </form>
 </section>
 
+<!-- جاهزية النظارات -->
+
 <section class="section">
  <h2>إشعار جاهزية النظارات</h2>
+
  <p>
- اشترك في الإشعارات حتى تتمكن من تلقي تنبيه عند إعلان المحل
- عن جاهزية الطلبات.
+ اشترك في الإشعارات حتى تتمكن من تلقي تنبيه عند إعلان المحل عن جاهزية الطلبات.
  </p>
+
  <div class="notice">
-  يمكنك تفعيل الإشعارات من الزر أعلاه.
+ يمكنك تفعيل الإشعارات من الزر أعلاه.
  </div>
 </section>
 
+<!-- الاتصال -->
+
 <section class="section" id="contact">
  <h2>اتصل بنا</h2>
+
  <p>نحن في خدمتكم، يسعدنا استقبال استفساراتكم.</p>
- <p>الهاتف: أضف رقم هاتف المحل هنا</p>
+
+ <p>واتساب: +212 633 377 336</p>
+
  <p>العنوان: أضف عنوان المحل هنا</p>
+
+ <a class="btn"
+ href="https://wa.me/212633377336">
+ تواصل معنا عبر واتساب
+ </a>
 </section>
 
 </div>
@@ -251,14 +425,245 @@ OneSignalDeferred.push(async function(OneSignal) {
 
 <script>
 
+// رقم واتساب المحل
+const shopWhatsApp = "212633377336";
+
+// =================================
+// المنتجات
+// لتغيير الاسم والثمن والصورة عدل هنا
+// =================================
+
+const products = [
+
+ {
+  id:1,
+  category:"medical",
+  name:"نظارات طبية كلاسيكية",
+  price:250,
+  description:"إطار أنيق للاستعمال اليومي",
+  image:"https://images.unsplash.com/photo-1574258495973-f010dfbb5371?w=700"
+ },
+
+ {
+  id:2,
+  category:"medical",
+  name:"نظارات طبية عصرية",
+  price:300,
+  description:"تصميم عصري وأنيق",
+  image:"https://images.unsplash.com/photo-1508296695146-257a814070b4?w=700"
+ },
+
+ {
+  id:3,
+  category:"medical",
+  name:"نظارات بإطار معدني",
+  price:350,
+  description:"إطار معدني خفيف",
+  image:"https://images.unsplash.com/photo-1511499767150-a48a237f0083?w=700"
+ },
+
+ {
+  id:4,
+  category:"sun",
+  name:"نظارات شمسية كلاسيكية",
+  price:200,
+  description:"تصميم أنيق للحماية من الشمس",
+  image:"https://images.unsplash.com/photo-1511499767150-a48a237f0083?w=700"
+ },
+
+ {
+  id:5,
+  category:"sun",
+  name:"نظارات شمسية عصرية",
+  price:280,
+  description:"مظهر عصري وأنيق",
+  image:"https://images.unsplash.com/photo-1508296695146-257a814070b4?w=700"
+ },
+
+ {
+  id:6,
+  category:"sun",
+  name:"نظارات شمسية مميزة",
+  price:320,
+  description:"تصميم مميز",
+  image:"https://images.unsplash.com/photo-1574258495973-f010dfbb5371?w=700"
+ },
+
+ {
+  id:7,
+  category:"lenses",
+  name:"عدسات بصرية شفافة",
+  price:150,
+  description:"عدسات طبية شفافة",
+  image:"https://images.unsplash.com/photo-1574258495973-f010dfbb5371?w=700"
+ },
+
+ {
+  id:8,
+  category:"lenses",
+  name:"عدسات مضادة للانعكاس",
+  price:250,
+  description:"عدسات بطبقة مضادة للانعكاس",
+  image:"https://images.unsplash.com/photo-1508296695146-257a814070b4?w=700"
+ },
+
+ {
+  id:9,
+  category:"lenses",
+  name:"عدسات متغيرة اللون",
+  price:350,
+  description:"عدسات تتغير حسب شدة الضوء",
+  image:"https://images.unsplash.com/photo-1511499767150-a48a237f0083?w=700"
+ }
+
+];
+
+let currentCategory = "";
+
+// أسماء الأقسام
+const categoryNames = {
+ medical:"النظارات الطبية",
+ sun:"النظارات الشمسية",
+ lenses:"العدسات"
+};
+
+// عرض القسم المختار
+function showCategory(category){
+
+ document.getElementById("productsSection").classList.remove("hidden");
+
+ document.getElementById("services").classList.add("hidden");
+
+ document.getElementById("productsGrid").innerHTML = "";
+
+ currentCategory = category;
+
+ if(category === "repair"){
+
+  document.getElementById("categoryTitle").textContent =
+  "خدمات إصلاح النظارات";
+
+  document.getElementById("productSearch").classList.add("hidden");
+
+  document.getElementById("productsGrid").innerHTML = `
+   <div class="card">
+    <h3>إصلاح النظارات</h3>
+    <p>إصلاح الإطارات وتركيب القطع وصيانة النظارات.</p>
+    <a class="btn"
+    href="https://wa.me/${shopWhatsApp}?text=${encodeURIComponent("السلام عليكم، أريد الاستفسار عن خدمة إصلاح النظارات.")}">
+    استفسر عبر واتساب
+    </a>
+   </div>
+  `;
+
+ }else{
+
+  document.getElementById("categoryTitle").textContent =
+  categoryNames[category];
+
+  document.getElementById("productSearch").classList.remove("hidden");
+
+  document.getElementById("productSearch").value = "";
+
+  renderProducts();
+ }
+
+ document.getElementById("productsSection").scrollIntoView({
+  behavior:"smooth"
+ });
+}
+
+// عرض المنتجات
+function renderProducts(){
+
+ const grid = document.getElementById("productsGrid");
+
+ const search = document.getElementById("productSearch").value.trim();
+
+ const filtered = products.filter(product =>
+  product.category === currentCategory &&
+  product.name.includes(search)
+ );
+
+ if(filtered.length === 0){
+
+  grid.innerHTML = "<p>لا توجد منتجات مطابقة للبحث.</p>";
+  return;
+ }
+
+ grid.innerHTML = filtered.map(product => `
+
+  <div class="product">
+
+   <img
+    src="${product.image}"
+    alt="${product.name}"
+    onerror="this.style.display='none'">
+
+   <div class="product-info">
+
+    <h3>${product.name}</h3>
+
+    <p>${product.description}</p>
+
+    <div class="price">
+     ${product.price} درهم
+    </div>
+
+    <button class="btn"
+    onclick="orderProduct(${product.id})">
+     اطلب عبر واتساب
+    </button>
+
+   </div>
+  </div>
+
+ `).join("");
+
+}
+
+// طلب منتج عبر واتساب
+function orderProduct(id){
+
+ const product = products.find(p => p.id === id);
+
+ const message =
+ "السلام عليكم، أريد طلب هذا المنتج:\n"+
+ "المنتج: "+product.name+"\n"+
+ "الثمن: "+product.price+" درهم\n"+
+ "هل هو متوفر؟";
+
+ window.open(
+  "https://wa.me/"+shopWhatsApp+
+  "?text="+encodeURIComponent(message),
+  "_blank"
+ );
+
+}
+
+// العودة إلى الأقسام
+function backToCategories(){
+
+ document.getElementById("productsSection").classList.add("hidden");
+
+ document.getElementById("services").classList.remove("hidden");
+
+ document.getElementById("services").scrollIntoView({
+  behavior:"smooth"
+ });
+
+}
+
+// الإشعارات
 async function subscribeNotifications(){
 
  const status = document.getElementById("notificationStatus");
 
- try {
+ try{
 
   if(!window.onesignalReady){
-   status.textContent = "يرجى الانتظار قليلا ثم المحاولة مرة أخرى.";
+   status.textContent =
+   "يرجى الانتظار قليلا ثم المحاولة مرة أخرى.";
    return;
   }
 
@@ -267,44 +672,62 @@ async function subscribeNotifications(){
    await OneSignal.Notifications.requestPermission();
 
    if(OneSignal.Notifications.permission){
+
     await OneSignal.User.PushSubscription.optIn();
+
     status.textContent = "تم تفعيل طلب الإشعارات بنجاح.";
+
    }else{
-    status.textContent = "لم يتم السماح بالإشعارات. تحقق من إعدادات المتصفح.";
+
+    status.textContent =
+    "لم يتم السماح بالإشعارات. تحقق من إعدادات المتصفح.";
+
    }
 
   });
 
- } catch(error) {
-  status.textContent = "تعذر تفعيل الإشعارات. حاول مرة أخرى.";
+ }catch(error){
+
+  status.textContent =
+  "تعذر تفعيل الإشعارات. حاول مرة أخرى.";
+
   console.error(error);
+
  }
 
 }
 
+// إرسال طلب موعد
 function sendAppointment(event){
 
  event.preventDefault();
 
- const name = document.getElementById("customerName").value;
- const phone = document.getElementById("customerPhone").value;
- const service = document.getElementById("service").value;
- const date = document.getElementById("appointmentDate").value;
- const notes = document.getElementById("notes").value;
+ const name =
+ document.getElementById("customerName").value;
 
- // استبدل الرقم التالي برقم واتساب المحل مع رمز الدولة
- const shopWhatsApp = "212600000000";
+ const phone =
+ document.getElementById("customerPhone").value;
+
+ const service =
+ document.getElementById("service").value;
+
+ const date =
+ document.getElementById("appointmentDate").value;
+
+ const notes =
+ document.getElementById("notes").value;
 
  const message =
- "طلب موعد جديد%0A"+
- "الاسم: "+encodeURIComponent(name)+"%0A"+
- "الهاتف: "+encodeURIComponent(phone)+"%0A"+
- "الخدمة: "+encodeURIComponent(service)+"%0A"+
- "التاريخ: "+encodeURIComponent(date)+"%0A"+
- "ملاحظات: "+encodeURIComponent(notes);
+ "طلب موعد جديد\n"+
+ "الاسم: "+name+"\n"+
+ "الهاتف: "+phone+"\n"+
+ "الخدمة: "+service+"\n"+
+ "التاريخ: "+date+"\n"+
+ "ملاحظات: "+notes;
 
  window.open(
-  "https://wa.me/"+shopWhatsApp+"?text="+message,
+  "https://wa.me/"+shopWhatsApp+
+  "?text="+encodeURIComponent(message),
   "_blank"
  );
 
