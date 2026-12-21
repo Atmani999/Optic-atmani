@@ -1,19 +1,316 @@
-<!doctype html>
-<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#123047"><title>محل البصريات</title>
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#123047">
+<title>محل البصريات</title>
+
 <style>
-*{box-sizing:border-box}body{margin:0;font-family:Tahoma,Arial,sans-serif;background:#f4f7f8;color:#183044}.wrap{max-width:720px;margin:auto;padding:24px 16px}.hero{background:linear-gradient(135deg,#123047,#246078);color:white;border-radius:24px;padding:30px 22px;text-align:center}.hero h1{font-size:32px;margin:12px 0}.hero p,.muted{line-height:1.9}.card{background:white;border-radius:20px;padding:22px;margin-top:16px;box-shadow:0 8px 28px #15354a12}h2{font-size:20px;margin:0 0 12px}.muted{color:#627582}.btn{display:block;width:100%;border:0;border-radius:14px;padding:15px;background:#147d75;color:white;font-size:17px;font-weight:bold}.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.tile{background:#edf4f5;border-radius:14px;padding:16px;text-align:center}.tile b{display:block;margin-bottom:6px}.notice{font-size:13px;color:#667985;line-height:1.8}footer{text-align:center;color:#7b8b94;font-size:12px;padding:24px}
-</style> 
-  <script src="https://cdn.onesignal.com/sdks/web/v16/OneSignalSDK.page.js" defer></script>
+*{box-sizing:border-box}
+body{
+ margin:0;
+ font-family:Tahoma,Arial,sans-serif;
+ background:#f4f7fa;
+ color:#243746;
+ line-height:1.8
+}
+header{
+ background:#123047;
+ color:white;
+ text-align:center;
+ padding:28px 15px
+}
+header h1{margin:0;font-size:29px}
+header p{margin:8px 0 0;color:#d9e7ee}
+nav{
+ background:#fff;
+ padding:12px;
+ text-align:center;
+ box-shadow:0 2px 8px #0001;
+ position:sticky;top:0;z-index:10
+}
+nav a{
+ color:#123047;
+ text-decoration:none;
+ margin:0 10px;
+ font-weight:bold
+}
+.container{max-width:950px;margin:auto;padding:18px}
+.hero{
+ background:#dcecf2;
+ border-radius:15px;
+ padding:30px 20px;
+ text-align:center;
+ margin-top:15px
+}
+.hero h2{color:#123047}
+.btn{
+ display:inline-block;
+ background:#087c91;
+ color:white;
+ border:0;
+ padding:12px 22px;
+ border-radius:8px;
+ text-decoration:none;
+ cursor:pointer;
+ font-size:16px;
+ margin:5px
+}
+.btn:hover{background:#075e70}
+.section{
+ background:white;
+ padding:22px;
+ margin:20px 0;
+ border-radius:13px;
+ box-shadow:0 3px 12px #0000000c
+}
+.section h2{
+ color:#087c91;
+ border-bottom:1px solid #e5edf0;
+ padding-bottom:10px
+}
+.cards{
+ display:grid;
+ grid-template-columns:repeat(auto-fit,minmax(190px,1fr));
+ gap:14px
+}
+.card{
+ background:#f4f8fa;
+ padding:18px;
+ border-radius:10px;
+ text-align:center
+}
+.card h3{color:#123047}
+input,select,textarea{
+ width:100%;
+ padding:12px;
+ border:1px solid #ccd8df;
+ border-radius:8px;
+ margin:7px 0 14px;
+ font-family:inherit;
+ font-size:15px
+}
+label{font-weight:bold}
+.notice{
+ background:#e8f5f7;
+ padding:15px;
+ border-radius:10px;
+ margin:12px 0
+}
+footer{
+ background:#123047;
+ color:white;
+ text-align:center;
+ padding:22px;
+ margin-top:30px
+}
+footer p{margin:5px}
+</style>
+
+<!-- OneSignal -->
+<script src="https://cdn.onesignal.com/sdks/web/v16/OneSignalSDK.page.js" defer></script>
 <script>
-  window.OneSignalDeferred = window.OneSignalDeferred || [];
-  OneSignalDeferred.push(async function(OneSignal) {
-    await OneSignal.init({
-      appId: "c148fcd4-91c9-4584-a71e-e28ce703713a",
-    });
+window.OneSignalDeferred = window.OneSignalDeferred || [];
+
+OneSignalDeferred.push(async function(OneSignal) {
+  await OneSignal.init({
+    appId: "c148fcd4-91c9-4584-a71e-e28ce703713a"
   });
-</script> 
-</head><body><main class="wrap">
-<section class="hero"><div>مرحباً بكم</div><h1>محل البصريات</h1><p>نظارات طبية وشمسية، وخدمة متابعة الطلبات والمواعيد. اشترك اختيارياً لتصلك عروضنا وتذكيراتك.</p></section>
-<section class="card"><h2>ابقَ على اطلاع</h2><p class="muted">فعّل الإشعارات إذا رغبت في استقبال العروض الجديدة وتذكيرات المواعيد أو جاهزية النظارات للاستلام.</p><button class="btn" id="subscribe">تفعيل الإشعارات</button><p class="notice" id="status">لن نرسل إليك إشعارات إلا بعد موافقتك. يمكنك إيقافها من إعدادات المتصفح.</p></section>
-<section class="card"><h2>خدماتنا</h2><div class="grid"><div class="tile"><b>النظارات الطبية</b>إطارات وعدسات</div><div class="tile"><b>النظارات الشمسية</b>تشكيلات متنوعة</div><div class="tile"><b>متابعة الطلب</b>إشعار عند الجاهزية</div><div class="tile"><b>المواعيد</b>تذكير بمواعيدك</div></div></section><footer>محل البصريات · صفحة تجريبية أولية</footer></main>
-<script>document.getElementById('subscribe').addEventListener('click',()=>{document.getElementById('status').textContent='لم يتم ربط خدمة الإشعارات بعد. الخطوة التالية: إعداد OneSignal وإضافة معرّف التطبيق.'});</script></body></html>
+
+  window.onesignalReady = true;
+});
+</script>
+
+</head>
+
+<body>
+
+<header>
+ <h1>محل البصريات</h1>
+ <p>رؤيتكم الواضحة... مهمتنا</p>
+</header>
+
+<nav>
+ <a href="#home">الرئيسية</a>
+ <a href="#services">خدماتنا</a>
+ <a href="#appointment">المواعيد</a>
+ <a href="#contact">اتصل بنا</a>
+</nav>
+
+<div class="container">
+
+<section class="hero" id="home">
+ <h2>مرحبا بكم في محل البصريات</h2>
+ <p>
+ نقدم لكم خدمات البصريات والعناية بالنظارات،
+ مع الحرص على الجودة وحسن الاستقبال.
+ </p>
+ <a href="#appointment" class="btn">احجز موعدك</a>
+</section>
+
+<section class="section" id="services">
+ <h2>خدماتنا</h2>
+ <div class="cards">
+
+  <div class="card">
+   <h3>النظارات الطبية</h3>
+   <p>نظارات طبية بمختلف التصاميم.</p>
+  </div>
+
+  <div class="card">
+   <h3>النظارات الشمسية</h3>
+   <p>تشكيلة من النظارات الشمسية.</p>
+  </div>
+
+  <div class="card">
+   <h3>العدسات</h3>
+   <p>عدسات بصرية بمواصفات مختلفة.</p>
+  </div>
+
+  <div class="card">
+   <h3>إصلاح النظارات</h3>
+   <p>خدمات إصلاح وتركيب النظارات.</p>
+  </div>
+
+ </div>
+</section>
+
+<section class="section">
+ <h2>الإشعارات والعروض</h2>
+ <div class="notice">
+  اشترك في إشعارات المحل لتصلك آخر العروض والتخفيضات
+  والإعلانات الجديدة.
+ </div>
+
+ <button class="btn" onclick="subscribeNotifications()">
+  تفعيل الإشعارات
+ </button>
+
+ <p id="notificationStatus"></p>
+</section>
+
+<section class="section" id="appointment">
+ <h2>طلب موعد</h2>
+ <p>املأ المعلومات التالية لإرسال طلب موعد إلى المحل.</p>
+
+ <form onsubmit="sendAppointment(event)">
+
+  <label>الاسم الكامل</label>
+  <input type="text" id="customerName" required placeholder="اسمك الكامل">
+
+  <label>رقم الهاتف</label>
+  <input type="tel" id="customerPhone" required placeholder="رقم هاتفك">
+
+  <label>نوع الخدمة</label>
+  <select id="service">
+   <option>نظارات طبية</option>
+   <option>نظارات شمسية</option>
+   <option>عدسات بصرية</option>
+   <option>إصلاح نظارات</option>
+   <option>خدمة أخرى</option>
+  </select>
+
+  <label>التاريخ المقترح</label>
+  <input type="date" id="appointmentDate" required>
+
+  <label>ملاحظات إضافية</label>
+  <textarea id="notes" rows="3" placeholder="اكتب ملاحظاتك هنا"></textarea>
+
+  <button class="btn" type="submit">إرسال طلب الموعد</button>
+
+ </form>
+</section>
+
+<section class="section">
+ <h2>إشعار جاهزية النظارات</h2>
+ <p>
+ اشترك في الإشعارات حتى تتمكن من تلقي تنبيه عند إعلان المحل
+ عن جاهزية الطلبات.
+ </p>
+ <div class="notice">
+  يمكنك تفعيل الإشعارات من الزر أعلاه.
+ </div>
+</section>
+
+<section class="section" id="contact">
+ <h2>اتصل بنا</h2>
+ <p>نحن في خدمتكم، يسعدنا استقبال استفساراتكم.</p>
+ <p>الهاتف: أضف رقم هاتف المحل هنا</p>
+ <p>العنوان: أضف عنوان المحل هنا</p>
+</section>
+
+</div>
+
+<footer>
+ <p>محل البصريات</p>
+ <p>شكرا لثقتكم بنا</p>
+ <p>جميع الحقوق محفوظة © 2026</p>
+</footer>
+
+<script>
+
+async function subscribeNotifications(){
+
+ const status = document.getElementById("notificationStatus");
+
+ try {
+
+  if(!window.onesignalReady){
+   status.textContent = "يرجى الانتظار قليلا ثم المحاولة مرة أخرى.";
+   return;
+  }
+
+  OneSignalDeferred.push(async function(OneSignal){
+
+   await OneSignal.Notifications.requestPermission();
+
+   if(OneSignal.Notifications.permission){
+    await OneSignal.User.PushSubscription.optIn();
+    status.textContent = "تم تفعيل طلب الإشعارات بنجاح.";
+   }else{
+    status.textContent = "لم يتم السماح بالإشعارات. تحقق من إعدادات المتصفح.";
+   }
+
+  });
+
+ } catch(error) {
+  status.textContent = "تعذر تفعيل الإشعارات. حاول مرة أخرى.";
+  console.error(error);
+ }
+
+}
+
+function sendAppointment(event){
+
+ event.preventDefault();
+
+ const name = document.getElementById("customerName").value;
+ const phone = document.getElementById("customerPhone").value;
+ const service = document.getElementById("service").value;
+ const date = document.getElementById("appointmentDate").value;
+ const notes = document.getElementById("notes").value;
+
+ // استبدل الرقم التالي برقم واتساب المحل مع رمز الدولة
+ const shopWhatsApp = "212600000000";
+
+ const message =
+ "طلب موعد جديد%0A"+
+ "الاسم: "+encodeURIComponent(name)+"%0A"+
+ "الهاتف: "+encodeURIComponent(phone)+"%0A"+
+ "الخدمة: "+encodeURIComponent(service)+"%0A"+
+ "التاريخ: "+encodeURIComponent(date)+"%0A"+
+ "ملاحظات: "+encodeURIComponent(notes);
+
+ window.open(
+  "https://wa.me/"+shopWhatsApp+"?text="+message,
+  "_blank"
+ );
+
+}
+
+</script>
+
+</body>
+</html>
