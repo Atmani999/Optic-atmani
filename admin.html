@@ -1,0 +1,86 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>لوحة تحكم عبادة البصريات</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;
+ font-family:Tahoma,Arial;
+ background:#f1f4f7;
+ color:#183247;
+}
+header{
+ background:#123047;
+ color:white;
+ padding:22px;
+ text-align:center;
+}
+main{
+ max-width:650px;
+ margin:25px auto;
+ padding:15px;
+}
+.card{
+ background:white;
+ padding:22px;
+ border-radius:14px;
+ margin-bottom:18px;
+ box-shadow:0 2px 10px #0001;
+}
+h2{font-size:19px}
+input,button{
+ width:100%;
+ padding:14px;
+ margin:8px 0;
+ border-radius:8px;
+ font-size:16px;
+}
+input{border:1px solid #ccc}
+button{
+ background:#123047;
+ color:white;
+ border:0;
+ font-weight:bold;
+}
+.note{
+ color:#64748b;
+ font-size:13px;
+ line-height:1.8;
+}
+</style>
+</head>
+<body>
+
+<header>
+<h2>لوحة التحكم</h2>
+عيادة عبادة البصريات – أكليم
+</header>
+
+<main>
+<div class="card">
+<h2>إدارة المنتجات</h2>
+<p class="note">
+من هنا ستتمكن من إضافة المنتجات
+وتعديلها وحذفها.
+</p>
+<input type="text" placeholder="اسم المنتوج">
+<input type="number" placeholder="الثمن بالدرهم">
+<input type="file" accept="image/*">
+<button type="button" disabled>إضافة المنتوج</button>
+<p class="note">
+سيتم تفعيل الحفظ بعد ربط قاعدة بيانات Cloudflare.
+</p>
+</div>
+
+<div class="card">
+<h2>المنتجات الموجودة</h2>
+<p class="note">ستظهر هنا قائمة منتجات المتجر.</p>
+</div>
+
+</main>
+</body>
+</html>
